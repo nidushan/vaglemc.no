@@ -1,56 +1,76 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="nb" data-mode="dark">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-
-  <title>Vagle MC</title>
-
-  <meta content="Vagle MC" property="og:title">
-  <meta content="Under konstruksjon" property="og:description">
-  <meta content="logo.png" property="og:image">
-  <meta content="https://vaglemc.no/" property="og:url">
-  <meta name="theme-color" content="#e6ae8e">
-
-  <!-- Favicons -->
-  <link href="logo.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <style>
-    body {
-            height: 100vh;
-            margin: 0;
-            background: linear-gradient(135deg, #FF6600, #000000, #FFFFFF);
-      }
-        {
-      display: flex;
-      justify-content: center;
-      /* Centers horizontally */
-      align-items: center;
-      /* Centers vertically */
-      height: 100vh;
-      /* Full viewport height */
-      margin: 0;
-      /* Removes default margin */
-    }
-
-    div {
-      text-align: center;
-      /* Centers text inside the div */
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vagle MC AS er et motorsykkelverksted i Sandnes med Harley-Davidson og Indian som spesialfelt. Kontakt oss på post@vaglemc.no.">
+  <title>Vagle MC AS | MC-verksted i Sandnes</title>
+  <link rel="icon" href="./assets/vagle-skjold.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
 </head>
+<body id="topp">
+  <a class="skip-link" href="#innhold">Hopp til innhold</a>
 
-<body>
-  <div>
-    <p style="color:white;">Her er det spennende ting som skjer</p>
-    <a href="#"><img src="logo.png" alt="" width="300" height="auto"></a>
-    <!-- <a href="https://infinitycrown.ca/" style="text-decoration: none;" target="_blank"><small class="copyright__content fkxcopysite">WEBSITE BY INFINITY CROWN</small></a> -->
-  </div>
+  <header class="site-header frame">
+    <a class="brand" href="#topp">
+      <img src="./assets/vagle-skjold.svg" width="44" height="48" alt="">
+      <span>Vagle MC</span>
+    </a>
+    <nav aria-label="Hovedmeny">
+      <a href="#verkstedet">Verkstedet</a>
+      <a href="#kontakt">Kontakt</a>
+      <button class="theme-button" type="button" aria-label="Lyst tema" aria-pressed="false" title="Lyst tema" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path class="icon-sun" d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
+          <path class="icon-moon" d="M20.5 15a8.8 8.8 0 0 1-11.4-11.4A8.8 8.8 0 1 0 20.5 15Z"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
 
-  
+  <main id="innhold" class="frame" tabindex="-1">
+    <section class="hero" aria-labelledby="sideoverskrift">
+      <div class="hero-copy">
+        <h1 id="sideoverskrift">MC-verksted<br>i Sandnes</h1>
+        <p>Vi skrur på flere merker og er spesialister på Harley-Davidson og Indian.</p>
+        <a class="primary-link" href="mailto:post@vaglemc.no">Send e-post</a>
+      </div>
+      <figure class="hero-photo">
+        <img src="./assets/motorsykkel-verksted.webp" width="1536" height="1024" alt="En klassisk amerikansk motorsykkel foran verktøyveggen i et gammelt verksted" fetchpriority="high">
+        <figcaption>Illustrasjonsfoto</figcaption>
+      </figure>
+    </section>
+
+    <section id="verkstedet" class="workshop" aria-labelledby="verkstedoverskrift">
+      <div>
+        <h2 id="verkstedoverskrift">Vårt spesialfelt</h2>
+        <p>Har du en annen motorsykkel? Send oss gjerne en e-post om sykkelen og hva du trenger hjelp med.</p>
+      </div>
+      <ul class="specialties" aria-label="Merker vi spesialiserer oss på">
+        <li>Harley-Davidson</li>
+        <li>Indian</li>
+      </ul>
+    </section>
+
+    <section id="kontakt" class="contact" aria-labelledby="kontaktoverskrift">
+      <h2 id="kontaktoverskrift">Kontakt verkstedet</h2>
+      <dl class="contact-details">
+        <div>
+          <dt>E-post</dt>
+          <dd><a href="mailto:post@vaglemc.no">post@vaglemc.no</a></dd>
+        </div>
+        <div>
+          <dt>Besøksadresse</dt>
+          <dd>Vagletunet 19<br>4323 SANDNES</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <p>Vagle MC AS <span>Org.nr. 834 538 482</span></p>
+    <p>Nettsiden utviklet av <strong><a href="https://infinitycrown.no/">INFINITY CROWN AS</a></strong>.</p>
+  </footer>
 </body>
-
 </html>

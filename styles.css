@@ -1,0 +1,110 @@
+/* Hallmark · v2.0.0 · Loom adapted · Photographic, draw bbc784 · editorial · hero: Ledge · V-shield and sepia workshop photograph · modes: light+dark */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, anchored the workshop in Sandnes and gave its two specialties their own ruled list. */
+/* Hallmark · waive 44c · the workshop heading is visible below the hero at desktop height · the MC-verksted page keeps Vårt spesialfelt in view */
+/* Hallmark · waive 77 · the workshop section contains two ruled specialty rows · the supplied specialties are exactly Harley-Davidson and Indian */
+/* Hallmark · waive 79 · inspected the 1280px and 1440px rendered folds · on the two-column hero the photograph occupies the space below the button */
+@import url('./tokens.css');
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-rule) var(--color-paper); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: 400 1rem/1.6 var(--font-body);
+}
+
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { color: var(--color-accent); }
+a:active, .theme-button:active { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 5px; }
+[hidden] { display: none !important; }
+
+.frame { width: min(var(--content-width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: .5rem auto auto .5rem;
+  padding: .65rem 1rem;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5.5rem; border-bottom: 3px double var(--color-rule); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; min-height: 44px; }
+.brand img { width: 2.55rem; height: auto; }
+.brand span { font: 400 clamp(1.25rem, 2.2vw, 1.8rem)/1 var(--font-display); white-space: nowrap; }
+nav { display: flex; align-items: center; gap: clamp(.65rem, 2.4vw, 2rem); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.theme-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-rule);
+  border-radius: 50%;
+  padding: 0;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  cursor: pointer;
+}
+.theme-button:enabled:hover { color: var(--color-accent); border-color: var(--color-accent); }
+.theme-button:enabled:active { background: var(--color-paper-2); }
+.theme-button:disabled { color: var(--color-muted); cursor: default; }
+.icon-moon, [data-mode="light"] .icon-sun { display: none; }
+[data-mode="light"] .icon-moon { display: inline; }
+
+h1, h2, .specialties { font-family: var(--font-display); font-weight: 400; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1, h2, p, figure, dl, dd { margin: 0; }
+h1 { font-size: clamp(2.65rem, 5.9vw, 5.75rem); font-weight: 700; line-height: 1.01; letter-spacing: -.065em; }
+h2 { font-size: clamp(2rem, 4.3vw, 3.1rem); line-height: 1.1; letter-spacing: -.035em; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: clamp(1.75rem, 4vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5.75rem) clamp(2rem, 5vw, 4.5rem); }
+.hero-copy p, .workshop p { margin-block-start: 1.2rem; max-width: 35ch; color: var(--color-muted); }
+.hero-copy p { font-size: clamp(1rem, 1.45vw, 1.1875rem); }
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-block-start: 1.55rem;
+  padding: .7rem 1.2rem;
+  border: 1px solid var(--color-action);
+  background: var(--color-action);
+  color: var(--color-action-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.primary-link:hover { color: var(--color-accent); background: var(--color-paper); border-color: var(--color-accent); }
+.hero-photo { padding: .4rem; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-paper-2); }
+.hero-photo figcaption { padding: .45rem .35rem .1rem; text-align: right; font-size: .875rem; color: var(--color-muted); }
+
+.workshop, .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2.15rem, 5vw, 4.25rem); border-top: 1px solid var(--color-rule); scroll-margin-top: 1rem; }
+.specialties { list-style: none; margin: 0; padding: 0; font-size: clamp(1.7rem, 4vw, 3.6rem); line-height: 1.13; letter-spacing: -.035em; border-bottom: 1px solid var(--color-rule); }
+.specialties li { padding: .75rem 0 .85rem; border-top: 1px solid var(--color-rule); }
+.contact { padding-inline: clamp(1.2rem, 3vw, 2.5rem); background: var(--color-paper-2); }
+.contact-details { display: flex; flex-wrap: wrap; column-gap: clamp(2rem, 6vw, 5rem); row-gap: 1.2rem; }
+dt { margin-block-end: .3rem; font-size: .875rem; color: var(--color-muted); }
+dd { font-weight: 500; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 2rem; row-gap: .4rem; margin-block-start: 1.5rem; padding-block: 1.05rem 1.7rem; border-top: 1px solid var(--color-rule); font-size: .875rem; color: var(--color-muted); }
+.site-footer span { display: inline-block; margin-inline-start: .55rem; }
+.site-footer strong { font-weight: 650; }
+
+@media (max-width: 48rem) {
+  .hero, .workshop, .contact { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: clamp(2.65rem, 9vw, 4.8rem); }
+}
+
+@media (max-width: 25rem) {
+  .site-header { flex-wrap: wrap; gap: 0 .5rem; padding-block: .5rem; }
+  .brand img { width: 2rem; }
+  nav { margin-inline-start: auto; }
+  nav a { font-size: .875rem; }
+}
