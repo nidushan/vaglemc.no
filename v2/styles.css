@@ -1,0 +1,154 @@
+/* Hallmark · v2.0.0 · custom · editorial · hero: Ledge · a painted Vagle MC shop sign beside a historic workshop photograph · modes: light+dark */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, used the existing Vagle shield and paired the shop sign with the supplied photograph. */
+/* Hallmark · waive 77 · two ruled specialty rows and a contact board carry the main sections · Indian and Harley-Davidson are the two confirmed specialties */
+
+:root {
+  color-scheme: dark;
+  --paper: #1f201b;
+  --surface: #2b2c25;
+  --ink: #fbefd6;
+  --muted: #deccb1;
+  --rule: #99866e;
+  --accent: #fac693;
+  --focus: #fbc684;
+  --paint: #74382a;
+  --paint-light: #814332;
+  --sign-ink: #fff0cc;
+  --button-ink: #332619;
+  --button-fill: #f7dfaa;
+  --button-hover: #fff0cd;
+  --seam: #e0c9a009;
+  --display: Rockwell, 'Clarendon', 'Georgia', serif;
+  --body: system-ui, sans-serif;
+  --frame: 75rem;
+  --gutter: clamp(1rem, 4vw, 3.75rem);
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --paper: #f4e9d5;
+  --surface: #e8d6b9;
+  --ink: #241a15;
+  --muted: #4d3629;
+  --rule: #82674d;
+  --accent: #722e21;
+  --focus: #722e21;
+  --seam: #69452114;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--rule) var(--paper); }
+::selection { color: var(--button-ink); background: var(--button-fill); }
+body {
+  margin: 0;
+  background: repeating-linear-gradient(to bottom, var(--seam) 0 1px, transparent 1px 7rem), var(--paper);
+  color: var(--ink);
+  font: 400 clamp(1.125rem, 1.05rem + .35vw, 1.3rem)/1.55 var(--body);
+}
+
+.frame { width: min(var(--frame), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+a:active { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: .5rem auto auto .5rem;
+  padding: .6rem 1rem;
+  color: var(--button-ink);
+  background: var(--button-fill);
+  transform: translateY(-180%);
+}
+.skip-link:hover { color: var(--button-ink); }
+.skip-link:focus { transform: none; }
+
+h1, h2, p, figure, dl, dd { margin: 0; }
+h1, h2, .workshop li { font-family: var(--display); font-weight: 700; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(3rem, 6.35vw, 6.3rem); line-height: .97; letter-spacing: -.065em; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.45rem); line-height: 1.06; letter-spacing: -.035em; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: stretch;
+  gap: clamp(.875rem, 2vw, 1.5rem);
+  margin-block: clamp(1rem, 4.5vw, 4rem) clamp(1.5rem, 3.6vw, 3.25rem);
+}
+.shop-sign {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: clamp(.85rem, 1.5vw, 1.4rem);
+  padding: clamp(1.45rem, 4.3vw, 4rem);
+  border: 5px double var(--sign-ink);
+  background: linear-gradient(145deg, var(--paint-light), var(--paint) 70%);
+  color: var(--sign-ink);
+  --focus: var(--sign-ink);
+}
+.sign-heading { display: grid; gap: clamp(.65rem, 1.6vw, 1.25rem); }
+.sign-heading img { width: clamp(2.75rem, 4vw, 4rem); height: auto; }
+.shop-sign p { max-width: 33ch; text-wrap: pretty; }
+.email-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: .55rem 1.1rem;
+  border: 2px solid var(--button-fill);
+  background: var(--button-fill);
+  color: var(--button-ink);
+  font-weight: 750;
+}
+.email-button:hover { background: var(--button-hover); color: var(--button-ink); }
+.shop-photo { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: .45rem; border: 4px double var(--rule); background: var(--surface); }
+.shop-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-photo figcaption { padding: .55rem .25rem .1rem; color: var(--muted); font-size: .9375rem; }
+
+.workshop, .contact { padding: clamp(1.25rem, 4vw, 3.25rem); scroll-margin-top: 1rem; }
+.workshop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4rem); border-block: 3px double var(--rule); }
+.workshop p { max-width: 38ch; margin-block-start: .8rem; color: var(--muted); }
+.workshop ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.workshop li { padding: .5rem 0; border-top: 1px solid var(--rule); font-size: clamp(1.6rem, 3.7vw, 3rem); line-height: 1.2; }
+.contact { margin-block: clamp(1.5rem, 4vw, 3rem); border: 1px solid var(--rule); background: var(--surface); }
+.contact dl { display: flex; flex-wrap: wrap; gap: 1.1rem clamp(2rem, 8vw, 7rem); margin-block-start: .9rem; }
+.contact dt { color: var(--muted); font-size: 1rem; }
+.contact dd { font-weight: 650; overflow-wrap: anywhere; }
+.contact a { display: inline-flex; align-items: center; min-height: 48px; }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1rem 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; }
+.theme-button {
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.theme-button:enabled:hover { color: var(--accent); }
+.theme-button:enabled:active { text-decoration-thickness: .15em; }
+.theme-button:disabled { cursor: default; }
+
+@media (min-width: 60rem) {
+  .hero { margin-block-end: clamp(3.75rem, 5vw, 4.25rem); }
+  .contact { margin-block-end: 3.25rem; }
+}
+
+@media (max-width: 50rem) {
+  .hero, .workshop { grid-template-columns: minmax(0, 1fr); }
+  .shop-sign { padding: clamp(1rem, 5vw, 2rem); }
+  .sign-heading { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  h1 { font-size: clamp(2.35rem, 10vw, 4.5rem); }
+  .shop-photo img { height: auto; }
+}
+
+@media (max-width: 34rem) {
+  .contact dl { display: grid; }
+  .site-footer { display: grid; justify-content: stretch; }
+  .theme-button { justify-self: start; }
+}

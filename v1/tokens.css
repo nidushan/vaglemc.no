@@ -1,0 +1,31 @@
+:root {
+  color-scheme: dark;
+  --color-paper: #191612;
+  --color-paper-2: #241e18;
+  --color-ink: #f4e8d6;
+  --color-muted: #d0bdab;
+  --color-rule: #635041;
+  --color-accent: #e0b07f;
+  --color-accent-ink: #241711;
+  --color-focus: #e0b07f;
+  --color-action: #a04735;
+  --color-action-ink: #fff2dc;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, sans-serif;
+  --content-width: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+}
+
+:root[data-mode="light"] {
+  color-scheme: light;
+  --color-paper: #f5eee1;
+  --color-paper-2: #ebe0cd;
+  --color-ink: #291f18;
+  --color-muted: #584639;
+  --color-rule: #a59686;
+  --color-accent: #753d27;
+  --color-accent-ink: #fff4e8;
+  --color-focus: #753d27;
+  --color-action: #873523;
+  --color-action-ink: #fff2dc;
+}
