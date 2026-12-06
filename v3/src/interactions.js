@@ -1,4 +1,4 @@
-import { drawer } from '@lucasmarkes/hairline';
+import { mountHarleySteering } from './harley-steering.js';
 
 const root = document.documentElement;
 const theme = document.querySelector('.site-footer').parentElement;
@@ -23,18 +23,4 @@ picker.addEventListener('change', event => {
   }
 });
 
-const toolDrawer = document.querySelector('.tool-drawer');
-const showDrawer = matchMedia('(min-width: 44rem) and (prefers-reduced-motion: no-preference)');
-let figure;
-
-function syncDrawer() {
-  if (showDrawer.matches && !figure) {
-    figure = drawer(toolDrawer, { intensity: .35 });
-  } else if (!showDrawer.matches && figure) {
-    figure.destroy();
-    figure = undefined;
-  }
-}
-
-showDrawer.addEventListener('change', syncDrawer);
-syncDrawer();
+mountHarleySteering(document.querySelector('.steering-stage'));

@@ -61,18 +61,23 @@ a:active { text-decoration-thickness: .15em; }
 .contact-details dt { grid-row: 1; color: var(--color-text-secondary); font-size: 1rem; }
 .contact-details dd { grid-row: 2; margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 .contact-details a { display: inline-block; vertical-align: top; min-height: 44px; }
-.tool-drawer {
+.steering-figure {
+  width: min(100%, 21rem);
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+}
+.steering-stage[data-hairline] {
   --hairline-plate: var(--color-background-surface);
   --hairline-hi: var(--color-text-primary);
   --hairline-edge: var(--color-text-secondary);
-  --hairline-mid: var(--color-border);
+  --hairline-mid: var(--color-text-secondary);
   --hairline-lo: var(--color-border);
-  width: min(100%, 10rem);
-  margin: 0;
-  align-self: center;
-  justify-self: end;
+  display: block;
+  aspect-ratio: 5 / 3;
+  touch-action: pan-y;
+  cursor: ew-resize;
 }
-.tool-drawer:empty { display: none; }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 2rem; margin-block-start: var(--page-gap); padding-block: 1rem 2rem; border-block-start: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 1rem; }
 .site-footer p { margin: 0; }
@@ -87,14 +92,13 @@ a:active { text-decoration-thickness: .15em; }
 .theme-picker input:disabled + label { background: var(--color-background-body); color: var(--color-text-disabled); cursor: default; }
 .theme-picker input:focus-visible + label { outline: 3px solid var(--color-focus-ring); outline-offset: 2px; }
 
-@media (min-width: 44rem) and (prefers-reduced-motion: no-preference) {
-  .contact:has(.tool-drawer:not(:empty)) { grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); }
+@media (min-width: 54rem) {
+  .contact:has(.steering-figure:not([hidden])) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 @media (width < 44rem) {
   .workshop, .contact-details { grid-template-columns: minmax(0, 1fr); }
   .contact-details dt, .contact-details dd { grid-row: auto; }
   .contact-details dt:not(:first-child) { margin-block-start: .75rem; }
-  .tool-drawer { display: none; }
   .site-footer { display: grid; justify-items: start; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -66,7 +66,9 @@ function Site() {
               <dd>Vagletunet 19<br />4323 Sandnes</dd>
             </dl>
           </header>
-          <figure className="tool-drawer" aria-hidden="true" />
+          <figure className="steering-figure" hidden>
+            <span className="steering-stage" data-hairline="harley-steering" role="slider" tabIndex={0} aria-label="Styring på motorsykkelen" />
+          </figure>
         </section>
       </main>
       <footer className="site-footer page-frame">

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { copyFile, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,6 +33,14 @@ const browser = await build({
   outdir: output,
   assetNames: 'fonts/[name]-[hash]',
   loader: { '.woff2': 'file', '.woff': 'file' },
+  plugins: [{
+    name: 'hairline-kernel-module',
+    setup(bundle) {
+      bundle.onLoad({ filter: /hairline-kernel\.js$/ }, async ({ path }) => ({
+        contents: `${await readFile(path, 'utf8')}\nexport { HL };`,
+      }));
+    },
+  }],
   write: false,
 });
 
