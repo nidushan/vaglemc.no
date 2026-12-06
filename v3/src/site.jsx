@@ -41,7 +41,7 @@ function Site() {
           </article>
           <figure className="shop-photo">
             <img src="./assets/old-motorcycle-shop-mike-mcglothlen.jpg" width="900" height="600" alt="En klassisk motorsykkel foran verktøyveggen i et gammelt, solbelyst verksted" fetchPriority="high" />
-            <figcaption>Illustrasjonsfoto av <a href="https://pixels.com/featured/old-motorcycle-shop-mike-mcglothlen.html">Mike McGlothlen</a></figcaption>
+            <figcaption>Illustrasjonsfoto av <a href="https://pixels.com/featured/old-motorcycle-shop-mike-mcglothlen.html" target="_blank" rel="noopener noreferrer">Mike McGlothlen</a></figcaption>
           </figure>
         </section>
 
