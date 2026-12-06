@@ -9,15 +9,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('.theme-button');
-    const updateButton = () => {
-      const isLight = root.dataset.mode === 'light';
-      button.setAttribute('aria-pressed', String(isLight));
-    };
+    const picker = document.querySelector('.theme-picker');
+    const selected = picker.querySelector(`input[value="${root.dataset.mode}"]`);
+    selected.checked = true;
 
-    button.addEventListener('click', () => {
-      root.dataset.mode = root.dataset.mode === 'light' ? 'dark' : 'light';
-      updateButton();
+    picker.addEventListener('change', event => {
+      root.dataset.mode = event.target.value;
 
       try {
         localStorage.setItem(storageKey, root.dataset.mode);
@@ -26,7 +23,6 @@
       }
     });
 
-    updateButton();
-    button.hidden = false;
+    picker.hidden = false;
   });
 })();
