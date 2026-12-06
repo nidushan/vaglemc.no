@@ -120,18 +120,21 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.45rem); line-height: 1.06; letter-spacing: 
 .contact a { display: inline-flex; align-items: center; min-height: 48px; }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1rem 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; }
 .theme-button {
+  display: inline-flex;
+  align-items: stretch;
   min-height: 48px;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--surface);
   color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: .2em;
   cursor: pointer;
 }
-.theme-button:enabled:hover { color: var(--accent); }
-.theme-button:enabled:active { text-decoration-thickness: .15em; }
+.theme-icon { display: grid; place-items: center; width: 42px; border-radius: 2px; }
+.theme-button[aria-pressed="false"] .theme-moon,
+.theme-button[aria-pressed="true"] .theme-sun { background: var(--button-fill); color: var(--button-ink); }
+.theme-button:enabled:hover, .theme-button:enabled:active { border-color: var(--accent); color: var(--accent); }
 .theme-button:disabled { cursor: default; }
 
 @media (min-width: 60rem) {

@@ -12,7 +12,7 @@
     const button = document.querySelector('.theme-button');
     const updateButton = () => {
       const isLight = root.dataset.mode === 'light';
-      button.textContent = isLight ? 'Bruk mørkt tema' : 'Bruk lyst tema';
+      button.setAttribute('aria-pressed', String(isLight));
     };
 
     button.addEventListener('click', () => {

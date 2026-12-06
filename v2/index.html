@@ -57,7 +57,19 @@
   <footer class="site-footer frame">
     <p>Vagle MC AS<br>Org.nr. 834 538 482</p>
     <p>Nettsiden utviklet av <strong><a href="https://infinitycrown.no/">INFINITY CROWN AS</a></strong>.</p>
-    <button class="theme-button" type="button" hidden>Bruk lyst tema</button>
+    <button class="theme-button" type="button" aria-label="Lyst tema" aria-pressed="false" hidden>
+      <span class="theme-icon theme-moon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 15a8.8 8.8 0 0 1-11.4-11.4A8.8 8.8 0 1 0 20.5 15Z"/>
+        </svg>
+      </span>
+      <span class="theme-icon theme-sun" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+        </svg>
+      </span>
+    </button>
   </footer>
 </body>
 </html>
