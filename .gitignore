@@ -1,1 +1,4 @@
 node_modules/
+.21st/design.json
+.21st/DESIGN.md
+*.md
